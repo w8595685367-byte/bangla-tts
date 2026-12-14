@@ -19,11 +19,13 @@ class TtsReq(BaseModel):
     lang: str = "bn-BD"
 
 @app.get("/")
-def home():
-    return {"status": "ok"}
+@app.get("/{full_path:path}")
+def home(full_path: str = ""):
+    return {"status": "ok", "path": full_path}
 
-@app.post("/tts")
-async def tts_endpoint(req: TtsReq):
+@app.post("/")
+@app.post("/{full_path:path}")
+async def tts_endpoint(req: TtsReq, full_path: str = ""):
     txt = (req.text or "").strip()
     if not txt:
         return Response(status_code=400)
